@@ -118,9 +118,9 @@ input:not([type=checkbox],[type=range],[type=color],[type=file]),textarea,select
  <div id="topo"></div>
  <div id="bts"><button class="red" id="btPerfil" aria-label="Editar perfil" title="Editar perfil"><svg class="ic"><use href="#lapis"/></svg></button><button class="red" id="btCores" aria-label="Cores e aparência" title="Cores e aparência"><svg class="ic"><use href="#paleta"/></svg></button></div>
  <div id="fundo"><div class="wrap">
-  <div id="cab"><div id="foto"></div><div id="cabT"><p id="dHoje"></p><h1 id="nome">Meu planner</h1><button id="mini"></button></div></div>
+  <div id="cab"><div id="foto"></div><div id="cabT"><p id="dHoje" aria-hidden="true"></p><h1 id="nome">Meu planner</h1><button id="mini"></button></div></div>
   <p id="frase"></p>
-  <div id="nums"></div><div id="aviData" hidden></div><a id="selF" href="#selos" hidden></a><section id="wNo" aria-label="Notas" hidden></section>
+  <div id="nums"></div><div id="aviData" hidden></div><a id="selF" class="wdg" href="#selos" hidden></a><a id="retF" class="wdg" href="#retro" hidden></a><section id="wNo" aria-label="Notas" hidden></section>
   <div id="abas" role="tablist" aria-label="Minhas listas"></div><div id="painel" role="tabpanel"></div>
 <style>
 .lv{position:relative;display:block;flex:none;height:var(--h);width:calc(var(--h)*var(--pr,.69));border-radius:2px 5px 5px 2px;background:var(--k);color:var(--t);box-shadow:2px 0 0 #fffdf8,3px 0 0 #cdbfc0,5px 0 0 #fffdf8,6px 1px 0 #cdbfc0,3px 8px 14px -4px #0006;overflow:visible;text-align:center}
@@ -148,7 +148,7 @@ button.lv,button.lom{transition:transform .18s}@media(hover:hover){button.lv:hov
 @media(max-width:860px){#est{grid-template-columns:repeat(2,minmax(0,1fr))}.cd,.cd.g{grid-column:span 1}.cd:first-child,.cd.g{grid-column:1/-1}}@media(max-width:600px){#est{grid-template-columns:minmax(0,1fr)}.cd,.cd.g{grid-column:auto!important}}
 .seg{display:inline-flex;background:var(--card);border:1.5px solid var(--lin);border-radius:99px;padding:3px}.seg button{min-height:40px;padding:0 15px;border-radius:99px;font-weight:700;font-size:15px}.seg [aria-pressed=true]{background:var(--ac);color:var(--on)}
 </style>
-  <div class="sec fim"><h2 class="vh">Estatísticas do ano</h2><span id="estA"></span><a class="lk" href="#retro">Ver retrospectiva</a></div><div id="est"></div>
+  <div class="sec fim"><h2 class="vh">Estatísticas do ano</h2><span id="estA"></span></div><div id="est"></div>
  </div></div>
 </section>
 
@@ -180,7 +180,7 @@ button.lv,button.lom{transition:transform .18s}@media(hover:hover){button.lv:hov
 </div></section>
 
 <style>
-#gNums{row-gap:16px}#gNums>*:nth-child(4){border-left:0}#gMini{gap:9px}#gMini .ic{color:var(--act)}#gData{text-align:center;font-size:14px;color:var(--mut);margin-top:16px}
+#gNums{row-gap:16px}#gNums>*:nth-child(4){border-left:0}#gCabT{min-width:0}#gCab #gMini{margin:0;padding-left:4px;min-height:0;display:block;line-height:1.4;font-size:15px;overflow-wrap:anywhere}#gNums b{font-size:clamp(19px,3.2vw,28px)}#gNums small{font-size:13.5px}#gData button{font-weight:700;color:var(--act);min-height:44px;padding:0 6px}#gData{text-align:center;font-size:14px;color:var(--mut);margin-top:16px}
 #tiros{margin-top:14px}.ti{background:var(--card);border:1.5px solid var(--lin);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px}.ti header{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}.ti header span{background:var(--s2);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700}.ti>p{font-size:15px;color:var(--mut);margin-top:-8px}
 .p1{--p:#bfe0a8}.p2{--p:#ffd873}.p3{--p:#f58a9b}.pa{background:var(--s1);border-radius:16px;padding:12px}.pa>div:first-child{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700}.pa input{width:58px!important;padding:4px!important;text-align:center;font-weight:800;appearance:textfield;-moz-appearance:textfield}.pa input::-webkit-inner-spin-button{display:none}.pa button{min-width:42px;min-height:44px;border-radius:99px;background:var(--s2);font-weight:700;font-size:14px}.pa button:first-of-type{margin-left:auto}.pa .barra{margin-top:10px}.pa .barra i{background:var(--p)}.pa label{line-height:1.1}
 .tis{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;flex:1}.tis button{display:flex;align-items:center;gap:9px;border:1.5px solid var(--lin);background:var(--card);border-radius:99px;padding:4px 5px 4px 14px;min-height:44px;font-weight:600;font-size:15px;text-align:left}.tis b{min-width:34px;height:32px;border-radius:99px;display:grid;place-items:center;background:var(--p);color:#2b1a21}.tis .perdi{border:2px solid var(--ac)}.tis [aria-pressed=true]{background:var(--s2)}
@@ -192,15 +192,14 @@ button.lv,button.lom{transition:transform .18s}@media(hover:hover){button.lv:hov
  <div id="gTopo"></div>
  <div id="gBts"><button class="red" id="btGen" aria-label="Trocar imagens do perfil do jogo" title="Trocar imagens do perfil do jogo"><svg class="ic"><use href="#lapis"/></svg></button><button class="red" id="btCores2" aria-label="Cores e aparência" title="Cores e aparência"><svg class="ic"><use href="#paleta"/></svg></button></div>
  <div class="wrap">
-  <div id="gCab"><div id="gFoto"></div><h1 id="gNome">Genshin</h1></div>
-  <div id="gMini"></div>
+  <div id="gCab"><div id="gFoto"></div><div id="gCabT"><h1 id="gNome">Genshin</h1><div id="gMini"></div></div></div>
   <div id="gNums"></div>
   <div id="gAbas" role="tablist" aria-label="Controle de pity"></div>
   <div id="tiros" role="tabpanel"></div><div id="leg"></div><p id="gData"></p>
  </div>
 </section>
 <style>
-#retro{padding-top:26px;padding-bottom:40px}#rCab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px}#rCab h1{font:400 clamp(29px,5vw,44px)/1.2 var(--ser);padding:4px 0 0 4px}#rCab h1::first-letter{margin-right:.05em}
+.rT{display:flex;align-items:center;gap:12px}#retro{padding-top:26px;padding-bottom:40px}#rCab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px}#rCab h1{font:400 clamp(29px,5vw,44px)/1.2 var(--ser);padding:4px 0 0 4px}#rCab h1::first-letter{margin-right:.05em}
 #rAnos{display:flex;gap:7px;overflow-x:auto;padding:6px 2px;max-width:100%}#rAnos button{flex:none;min-height:42px;padding:0 17px;border-radius:99px;border:1.500px solid var(--lin);background:var(--card);font-weight:700;font-size:15px}#rAnos [aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac)}
 #rCorpo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:14px;align-items:start}
 .cR{display:grid;gap:26px;align-content:start}.xad{padding:26px 16px;border-radius:20px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ac) 34%,#0000) 0 15px,#0000 15px 30px),repeating-linear-gradient(color-mix(in srgb,var(--ac) 34%,#0000) 0 15px,#0000 15px 30px),var(--s2)}.xad.t{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--c3) 62%,#0000) 0 15px,#0000 15px 30px),repeating-linear-gradient(color-mix(in srgb,var(--c3) 62%,#0000) 0 15px,#0000 15px 30px),var(--t2)}
@@ -222,7 +221,9 @@ button.lv,button.lom{transition:transform .18s}@media(hover:hover){button.lv:hov
 #selF{--du:9s;--es:.5s}
 .mds{display:inline-flex;align-items:center;text-decoration:none;color:var(--act);font-weight:800;font-size:13px}.mds>*+*{margin-left:-7px}@media(max-width:760px){.mds>*+*{margin-left:-9px}}.mds>small{margin-left:5px!important;font-size:13px}
 .md{display:block;flex:none;width:var(--m);height:auto;overflow:visible;filter:drop-shadow(0 1px 2px #0004)}[data-ef]{transition:opacity .3s}
-#selF{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--lin);border-radius:22px;padding:11px 18px;margin-top:14px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}#selF[hidden]{display:none}#selF small{display:block;font-weight:500;font-size:13px;color:var(--mut)}#selF>span:nth-child(2){flex:1}#selF>b{color:var(--act);font-size:14px}
+.wdg{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--lin);border-radius:22px;padding:11px 18px;margin-top:14px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}.wdg[hidden]{display:none}.wdg small{display:block;font-weight:500;font-size:13px;color:var(--mut)}.wdg>span:nth-child(2){flex:1}.wdg>b{color:var(--act);font-size:14px}
+.cps{display:flex;align-items:flex-end;flex:none}.cps .lv{--h:46px;box-shadow:0 2px 6px -1px #0006}.cps .lv+.lv{margin-left:-15px}.cps .lv:nth-child(1){transform:rotate(-7deg)}.cps .lv:nth-child(3){transform:rotate(7deg)}.cps .lv:nth-child(2){z-index:1}.cps .lv>b,.cps .lv>small{display:none}
+.rT .red{width:40px;height:40px;flex:none}.rT .red .ic{transform:rotate(90deg)}
 #selos{padding-top:26px;padding-bottom:40px}#sCab{display:flex;align-items:center;gap:10px}#sCab h1{font:400 clamp(29px,5vw,44px)/1.2 var(--ser);padding:4px 0 0 4px}#sCab h1::first-letter{margin-right:.05em}#sCab .red{width:40px;height:40px;flex:none}#sCab .red .ic{transform:rotate(90deg)}
 #sEf{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}#sEf button{border:1px solid var(--lin);background:var(--card);border-radius:99px;padding:0 13px;height:30px;font-weight:700;font-size:13px;color:var(--mut)}#sEf [aria-pressed=true]{border-color:var(--act);color:var(--act)}
 .sls{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:14px}.sls button{background:var(--card);border:1.5px solid var(--lin);border-radius:22px;padding:18px 12px 16px;text-align:center;display:flex;flex-direction:column;align-items:center}.sls h3{font-size:17px;line-height:1.18;margin-top:14px;text-wrap:balance}.sls small{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.3}
@@ -245,11 +246,11 @@ button.lv,button.lom{transition:transform .18s}@media(hover:hover){button.lv:hov
 </style>
 <section id="notas" class="pg" hidden><div class="wrap"><div id="nCab"><h1>Notas</h1><span id="tfC" aria-live="polite"></span></div>
 <form id="fTf"><input id="tfT" maxlength="300" placeholder="O que você precisa fazer?" aria-label="Nova nota" autocomplete="off" enterkeyhint="done"><button id="tfAd" aria-label="Adicionar nota" title="Adicionar"><svg class="ic"><use href="#mais"/></svg></button><div id="tfO"><button type="button" class="op" id="tfP" aria-pressed="false"><svg class="ic"><use href="#band"/></svg>Alta prioridade</button><label class="op" id="tfDl"><svg class="ic"><use href="#retros"/></svg><span id="tfDt">Data</span><input type="date" id="tfD" aria-label="Data (opcional)"></label><button type="button" class="op" id="tfLe" aria-pressed="false"><svg class="ic"><use href="#bilhete"/></svg>Lembrete</button></div></form><div id="tfB"></div><div id="tfL"></div></div></section>
-<section id="retro" class="pg" hidden><div class="wrap"><div id="rCab"><h1>Retrospectiva</h1><div id="rAnos" role="group" aria-label="Escolher o ano"></div></div><div id="rCorpo"></div></div></section>
+<section id="retro" class="pg" hidden><div class="wrap"><div id="rCab"><div class="rT"><a class="red" href="#perfil" aria-label="Voltar ao perfil" title="Voltar ao perfil"><svg class="ic"><use href="#seta"/></svg></a><h1>Retrospectiva</h1></div><div id="rAnos" role="group" aria-label="Escolher o ano"></div></div><div id="rCorpo"></div></div></section>
 </main>
 
 <style>
-#nav{position:fixed;z-index:10;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(480px,calc(100vw - 24px));display:grid;grid-template-columns:repeat(2,1fr) 1.25fr repeat(2,1fr);padding:4px;border-radius:99px;color:var(--mut);background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.300);backdrop-filter:blur(16px) saturate(1.300);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--card) 80%,transparent),0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),0 8px 24px -8px #0004}
+#nav{position:fixed;z-index:10;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(420px,calc(100vw - 24px));display:grid;grid-template-columns:repeat(4,1fr);padding:4px;border-radius:99px;color:var(--mut);background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.300);backdrop-filter:blur(16px) saturate(1.300);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--card) 80%,transparent),0 0 0 1px color-mix(in srgb,var(--ink) 9%,transparent),0 8px 24px -8px #0004}
 #nav a,#nav button{display:grid;justify-items:center;gap:2px;padding:8px 2px 7px;font-size:13px;font-weight:600;color:inherit;text-decoration:none;border-radius:99px;line-height:1.15}#nav [aria-current]{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--act)}#nav .ic{width:23px;height:23px;stroke-width:1.500}
 #fab{position:fixed;z-index:9;right:max(16px,calc(50vw - 540px));bottom:calc(92px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;box-shadow:0 8px 20px -4px #0006}#fab .ic{width:26px;height:26px}
 #aviso{position:fixed;z-index:30;left:50%;bottom:108px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:22px;padding:8px 10px 8px 20px;display:flex;align-items:center;gap:12px;min-height:52px;font-weight:600}#aviso button{background:var(--bg);color:var(--ink);border-radius:99px;min-height:40px;padding:0 15px;font-weight:700;flex:none}
@@ -296,7 +297,7 @@ dialog form{display:grid;gap:14px}dialog form label:not(.btn,.ck){font-weight:70
 <style>
 @media(max-width:600px){:is(#foto,#gFoto){width:98px;padding:6px}:is(#cab,#gCab){margin-top:-66px;gap:6px 14px}
 :is(#mini,#gMini){font-size:15px;gap:10px;margin-top:12px}:is(#mini,#gMini) .lv{--h:40px}:is(#frase,#gFrase){font-size:17px;margin-top:8px}
-:is(#nums,#gNums){margin-top:14px;padding:13px 0;border-radius:20px}:is(#nums,#gNums) b{font-size:21px}:is(#nums,#gNums) small{font-size:13px;line-height:1.3}:is(#nums,#gNums) em{margin-top:4px;padding:1px 6px;font-size:12px;white-space:nowrap}#nums{grid-template-columns:1fr 1.04fr 1.32fr}#nums>*{padding:0 2px}.up{gap:12px}.up .rt{width:104px;height:66px}
+:is(#nums,#gNums){margin-top:14px;padding:13px 0;border-radius:20px}#nums b{font-size:21px}#nums small{font-size:13px;line-height:1.3}#gNums b{font-size:17.5px}#gNums small{font-size:12px;line-height:1.3}#gCab #gMini{font-size:14px}#gNums{row-gap:12px}:is(#nums,#gNums) em{margin-top:4px;padding:1px 6px;font-size:12px;white-space:nowrap}#nums{grid-template-columns:1fr 1.04fr 1.32fr}#nums>*{padding:0 2px}.up{gap:12px}.up .rt{width:104px;height:66px}
 #aviData{margin-top:12px;padding:11px 14px;font-size:14px}
 :is(#abas,#gAbas){margin-top:14px;padding:5px;border-radius:22px}:is(#abas,#gAbas) button{padding:8px 8px;font-size:13px;gap:3px;border-radius:17px;min-height:48px}:is(#abas,#gAbas) .ic{width:19px;height:19px}:is(#abas,#gAbas) span:last-child{font-size:13px;padding:1px 8px;min-width:26px}
 #painel{padding-top:10px;min-height:160px}#painel .fila .lv{--h:138px}.fila{gap:14px}
@@ -305,7 +306,7 @@ dialog form{display:grid;gap:14px}dialog form label:not(.btn,.ck){font-weight:70
 .cd{padding:16px;border-radius:20px}.cd h3{font-size:18px;margin-bottom:11px}}
 #perfil .lendo .li :is(input,.btn){min-height:0;height:25px;padding-block:0;border-width:1px;border-radius:99px;font-size:13px;line-height:1}#perfil .lendo .li input{width:48px;padding-inline:3px;appearance:textfield;-moz-appearance:textfield}#perfil .lendo .li input::-webkit-inner-spin-button{display:none}#perfil .lendo .li .btn{padding-inline:10px;position:relative}#perfil .lendo .li .btn::after{content:"";position:absolute;inset:-9px 0}
 #est .tij{margin-top:auto}#est .mesT{margin-top:14px}#est .mesT h2{font:700 16px/1.3 Urbanist,sans-serif;color:var(--act)}#est .mesT p{font-size:14px;margin-top:1px}#est .lg h3+.gn{margin-top:2px}#est .gn{margin-top:14px}#est .gn>div:first-child{font-size:16px}#est .gn>div:first-child span{width:32px;height:32px}#est .gn b{font-size:17px}#est .lombs.fi{border-width:2px;border-color:var(--lin)}#est .tij span{border-width:2px}@media(max-width:860px){#est .cd:first-child,#est .cd.g{grid-column:1/-1}#est .cd:last-child{grid-column:1/-1}}
-@media(max-width:760px){#selF{border-radius:20px;margin-top:12px;padding:9px 16px}}
+@media(max-width:760px){.wdg{border-radius:20px;margin-top:12px;padding:9px 16px}}
 #dGnr form#fGnr{display:flex;flex-direction:row;gap:8px;margin:0 0 10px}#fGnr input{flex:1;min-width:0;margin:0!important}#fGnr .btn{flex:none;padding:0 16px;font-size:15px}
 #grL li{border-bottom:1px solid var(--lin);padding:5px 0}#grL li:last-child{border:0}.gr{display:flex;align-items:center;gap:9px}.gr>.ic{width:19px;height:19px;color:var(--act);flex:none}#grL .gr input{flex:1;min-width:0;width:auto;border-color:transparent;background:none;padding:4px 8px;min-height:38px;font-weight:600;margin:0}#grL .gr input:focus{border-color:var(--ac);background:var(--card)}.gr small{font-size:13px;color:var(--mut);white-space:nowrap}.gr button{width:38px;height:38px;flex:none;font-size:21px;color:var(--mut);border-radius:50%}
 .grM{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--s1);border-radius:14px;padding:11px 12px;margin:3px 0 7px;font-size:14px}.grM label{flex:1 1 100%;margin:0}.grM .btn{min-height:36px;padding:0 14px;font-size:14px}
@@ -330,7 +331,7 @@ dialog form{display:grid;gap:14px}dialog form label:not(.btn,.ck){font-weight:70
 #wNo .bl{grid-column:2;grid-row:1/span 2;align-self:start;position:relative;margin-top:-29px;min-height:112px;text-align:left;padding:21px 12px 11px;font-size:14px;font-weight:600;line-height:1.3;color:var(--ink);background:color-mix(in srgb,var(--fita) 30%,var(--card));border-radius:2px 2px 16px 2px;box-shadow:0 7px 11px -5px #0003;transform:rotate(2deg);display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:transform .15s}#wNo .bl:hover{transform:rotate(0)}#wNo .bl::before{content:"";position:absolute;top:-8px;left:50%;width:48px;height:17px;margin-left:-24px;background:color-mix(in srgb,var(--c3) 70%,transparent);transform:rotate(-4deg)}#wNo .bl span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}#wNo .bl small{font-size:12px;color:var(--mut)}
 #wNo .vira{animation:vira .35s ease-out}@keyframes vira{0%{transform:rotate(9deg) translateY(-7px);opacity:.3}100%{transform:rotate(2deg)}}@media(prefers-reduced-motion:reduce){#wNo .vira{animation:none}}
 :is(#topo,#gTopo){height:clamp(192px,25vw,300px)}
-#cab{align-items:end;margin-top:-84px}#cabT{min-width:0;padding-bottom:2px}#dHoje{font-size:15px;font-weight:600;color:color-mix(in srgb,var(--ink) 86%,var(--bg));margin-bottom:2px;padding-left:4px}
+#cab{align-items:end;margin-top:-84px}#cabT{min-width:0;padding-bottom:2px}/* A data saiu, mas o espaço dela fica: segura a posição do título e do "lendo" */#dHoje{min-height:1.5em;font-size:15px;font-weight:600;color:color-mix(in srgb,var(--ink) 86%,var(--bg));margin-bottom:2px;padding-left:4px}
 #nome{font-size:clamp(27px,3.4vw,38px);padding:.16em 6px .2em 3px;line-height:1.12}#nome::first-letter{margin-right:0}#nome span{display:inline-block}#nome span::first-letter{margin-right:.05em}#nome span+span{margin-left:.12em}
 #mini{margin:4px 0 0 4px;min-height:0;max-width:100%;gap:15px;line-height:1.25}#mini .lv{--h:38px;border-radius:1px 2px 2px 1px;box-shadow:1.5px 0 0 #fffdf8,2px 0 0 #cdbfc0,1px 3px 6px -2px #0005}#mini>span{min-width:0}#mini b{display:block;font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mini small{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-top:1px}#mini .ic{width:20px;height:20px}
 @media(max-width:600px){#cab{margin-top:-46px;gap:6px 13px}#dHoje{font-size:13px}#nome{font-size:27px}#mini{gap:12px}#mini .lv{--h:28px;box-shadow:1px 0 0 #fffdf8,1.5px 0 0 #cdbfc0,1px 3px 5px -2px #0005}#mini b{font-size:14.5px}#mini small{font-size:13px}#nums{margin-top:14px}}
@@ -341,7 +342,7 @@ dialog form{display:grid;gap:14px}dialog form label:not(.btn,.ck){font-weight:70
 #nve{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-items:center;padding:24px;overflow:auto}#nve[hidden],#nvp[hidden]{display:none}#nve .cx{width:min(380px,100%);display:grid;gap:16px}#nve h2{font-size:40px;text-align:center}#nve form,#nve label:not(.btn){display:grid;gap:8px}#nve form{gap:16px}#nve input:not(.vh){width:100%;min-height:50px;font-size:16px}#nve .btn{justify-self:stretch;text-align:center;justify-content:center}#nve small{text-align:center;color:var(--mut)}#nvM{font-weight:700;color:var(--act)}#nvM:empty{display:none}
 #nvp{position:fixed;z-index:50;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:18px;padding:9px 16px;font-size:14px;font-weight:600;overflow:hidden;pointer-events:none}#nvp i{position:absolute;left:0;bottom:0;height:3px;background:var(--ac)}
 </style>
-<nav id="nav" aria-label="Páginas"><a href="#perfil"><svg class="ic"><use href="#pessoa"/></svg>Perfil</a><a href="#estante"><svg class="ic"><use href="#saga"/></svg>Estante</a><a href="#retro"><svg class="ic"><use href="#retros"/></svg>Retrospectiva</a><a href="#notas" id="nvN"><svg class="ic"><use href="#lista"/></svg>Notas</a><a href="#genshin"><svg class="ic"><use href="#brilho"/></svg>Genshin</a></nav>
+<nav id="nav" aria-label="Páginas"><a href="#perfil"><svg class="ic"><use href="#pessoa"/></svg>Perfil</a><a href="#estante"><svg class="ic"><use href="#saga"/></svg>Estante</a><a href="#notas" id="nvN"><svg class="ic"><use href="#lista"/></svg>Notas</a><a href="#genshin"><svg class="ic"><use href="#brilho"/></svg>Genshin</a></nav>
 <button id="fab" data-novo="0" aria-label="Cadastrar novo livro" title="Cadastrar novo livro"><svg class="ic"><use href="#mais"/></svg></button>
 
 <dialog id="dLivro" aria-labelledby="lvT"><header><h2 id="lvT"></h2><button class="x" data-x aria-label="Fechar">×</button></header>
@@ -473,7 +474,7 @@ async function traz(c){const troca=o=>JSON.parse(JSON.stringify(o).replace(/"cap
 /* ---- O que o site usa ---- */
 const ouve=(c,mk)=>(f)=>{ouv.push({c,f:()=>f(mk())})};
 const snap=c=>({id:c.split('/')[1],exists:!!ver(c),data:()=>ver(c)&&JSON.parse(JSON.stringify(ver(c))),metadata:{}});
-window.NUVEM={img:id=>I[id]||'',
+window.NUVEM={img:id=>I[id]||'',genshin:async uid=>(await fala({acao:'genshin',uid})).perfil,
  db:{doc:c=>({set:async d=>{S.f[c]=JSON.parse(JSON.stringify(d));salva();logo()},delete:async()=>{S.f[c]=null;salva();logo()},onSnapshot:f=>{ouve(c,()=>snap(c))(f);primeira.then(()=>f(snap(c)))}}),
   collection:k=>{const mk=()=>({docs:[...new Set([...Object.keys(S.d),...Object.keys(S.f)])].filter(c=>c.startsWith(k+'/')&&ver(c)).map(snap),metadata:{}});return{onSnapshot:f=>{ouve(k,mk)(f);primeira.then(()=>f(mk()))}}}},
  assets:{upload:async b=>{const id='i'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);await poe(id,await b.arrayBuffer(),b.type,true);setTimeout(()=>{if(!falhou)imagens()},800);return{id}}}};
@@ -527,7 +528,7 @@ const gLivro=x=>{x.up=Date.now();const {id,...d}=x;grava('livros/'+id,d)},gP=()=
 const apaga=x=>{L=L.filter(y=>y.id!==x.id);grava('livros/'+x.id,null)};
 async function inicia(){
  const t=setTimeout(()=>{if(!pronto)espera('Ainda estou abrindo sua estante. Confira a internet se demorar.')},10000);
- if(window.NUVEM){db=NUVEM.db;assets=NUVEM.assets;await NUVEM.inicio}
+ if(window.NUVEM){db=NUVEM.db;assets=NUVEM.assets;await NUVEM.inicio;const v=setInterval(()=>{if(pronto&&G.jogo){clearInterval(v);atuJogo()}},1500)}
  else if(window.claude?.use){try{db=await claude.use('db')}catch(e){}
   claude.use('assets').then(a=>assets=a).catch(()=>{})}
  if(db){let r={};const ok=k=>{r[k]=1;if(r.l&&r.p&&r.g&&!pronto){pronto=true;clearTimeout(t);tudo();retoma()}else if(pronto)tudo()},ruim=()=>{clearTimeout(t);if(pronto)avisa('A conexão com seus dados caiu. Recarregue a página.');else espera('Não consegui abrir seus dados. Entre na sua conta e recarregue a página.')};
@@ -602,7 +603,7 @@ const ROSTO='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="5
 let aba='amei',anoR='';
 const imgPos=(k,p)=>`<img src="${esc(url(k))}" alt="" style="object-position:50% ${+(p??50)}%">`;
 /* Topo: o título escrito em Editar perfil e a data de hoje */
-function sauda(){const a=new Date();$('nome').innerHTML=(P.nome?.trim()||'Meu planner').split(/\s+/).map(p=>`<span>${esc(p)}</span>`).join(' ');$('dHoje').textContent=`${['domingo','segunda','terça','quarta','quinta','sexta','sábado'][a.getDay()]}, ${a.getDate()} de ${MESN[a.getMonth()].toLowerCase()}`}
+function sauda(){$('nome').innerHTML=(P.nome?.trim()||'Meu planner').split(/\s+/).map(p=>`<span>${esc(p)}</span>`).join(' ')}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pronto)sauda()});
 function perfil(){
  $('topo').innerHTML=url(P.capa)?imgPos(P.capa,P.pos):CEU;$('foto').innerHTML=url(P.foto)?`<img src="${esc(url(P.foto))}" alt="Foto do perfil">`:ROSTO;
@@ -655,8 +656,14 @@ function grafG(R,tit){const{ac,c2,c3}=pintas();
  const g=R.ge.slice(0,6),Q=[ac,c3,c2,mix(ac,'#c98a3c',.7),mix(c3,'#3f8f7a',.6),mix(ac,'#3d5fa8',.7)],h=(t,b)=>b+soma(t)%13;
  return `${g.length?`${tit?`<h2>${g.length>1&&g[0][1]===g[1][1]?`${esc(g[0][0])} e ${esc(g[1][0])} dividiram o ano`:`${esc(g[0][0])} foi o gênero do ano`}</h2>`:''}${g.map(([t,q],i)=>`<div class="gn" style="--q:${Q[i]}"><div>${`<span>${ic(icG(t))}</span>`}${esc(t)}<b>${q}</b></div><div class="lombs fi">${R.B.filter(x=>x.g?.trim()===t).map((x,k)=>`<i style="--k:${mix(Q[i],k%3===1?'#ffffff':'#1a0d16',[.02,.24,.2][k%3])};height:${h(x.t,26)}px;flex-basis:17px"></i>`).join('')}</div></div>`).join('')}`:'<p>Escolha o gênero dos livros para ver aqui.</p>'}`}
 const folG=(R,s)=>`<div class="xad t"><div class="fol"><span class="wt" style="--w:var(--c2)"></span><div style="${rasgo(s+3)}">${grafG(R,1)}</div></div></div>`;
+/* Ano atual ou, enquanto ele estiver vazio, o último com leituras */
+const anoCheio=F=>F.some(v=>v.d.startsWith(ANO()))?ANO():F.map(v=>v.d.slice(0,4)).filter(Boolean).sort().at(-1)||ANO();
+function mostraRetro(){const F=fins(),y=anoCheio(F),R=resumo(y),n=R.V.length,f=$('retF');f.hidden=!n;if(!n)return;
+ const c=[...new Set([...R.V].sort((a,b)=>b.d.localeCompare(a.d)).map(v=>v.x))].sort((a,b)=>!!url(b.k)-!!url(a.k)).slice(0,3);
+ f.innerHTML=`<span class="cps" aria-hidden="true">${c.map(x=>capa(x)).join('')}</span><span>Retrospectiva ${y}<small>${n===1?'1 livro lido':nf(n)+' livros lidos'}</small></span><b>Ver</b>`}
+$('retF').onclick=()=>{anoR=''};
 function retro(){if(!pronto)return;const F=fins(),anos=[...new Set([ANO(),...F.map(v=>v.d.slice(0,4)).filter(Boolean)])].sort().reverse();
- if(!anos.includes(anoR))anoR=F.some(v=>v.d.startsWith(ANO()))?ANO():anos.find(a=>F.some(v=>v.d.startsWith(a)))||ANO();
+ if(!anos.includes(anoR))anoR=anoCheio(F);
  const y=anoR,R=resumo(y),n=R.V.length;$('rAnos').innerHTML=anos.map(a=>`<button data-ano="${esc(a)}" aria-pressed="${a===y}">${esc(a)}</button>`).join('');
  if(!n){$('rCorpo').innerHTML=`<div class="vazio" style="grid-column:1/-1"><p>Nenhum livro terminado em ${esc(y)}. Cadastre um livro como lido, com a data de término nesse ano, e a retrospectiva se monta sozinha.</p><button class="btn" data-novo="2">Cadastrar livro lido</button></div>`;return}
  const meses=y===ANO()?new Date().getMonth()+1:12,med=(n/meses).toLocaleString('pt-BR',{maximumFractionDigits:1}),ant=F.filter(v=>v.d.startsWith(String(y-1))).length,df=n-ant,s=soma(y);
@@ -768,8 +775,15 @@ const FOTOG='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="5
 function gen(){$('gTopo').innerHTML=url(G.capa)?imgPos(G.capa,G.pos):PAIS;$('gFoto').innerHTML=url(G.foto)?`<img src="${esc(url(G.foto))}" alt="Foto do perfil no jogo">`:FOTOG;
  if(G.jogo)GI=G.jogo;else if(window.NUVEM&&pronto)GI=false;
  if(!GI){$('gMini').innerHTML=`<span>${GI===false?'Não consegui carregar os dados do jogo. Recarregue a página.':'Carregando os dados do jogo...'}</span>`;return}
- const p=GI.perfil;$('gNome').textContent=p.nome;$('gMini').innerHTML=`${ic('brilho')}<span>UID <b>${esc(p.uid)}</b>${p.frase?` · <i style="font-family:var(--sub)">${esc(p.frase)}</i>`:''}</span>`;
- $('gNums').innerHTML=[[p.ar,'aventura'],[p.mundo,'nível do mundo'],[nf(p.conquistas),'conquistas'],[`${p.abismo} ★${p.abismoEstrelas}`,'abismo'],['ato '+p.teatro,'teatro'],[p.estigia+' s','estígia, nível '+p.estigiaNivel]].map(([v,t])=>`<div><b>${esc(v)}</b><small>${esc(t)}</small></div>`).join('');$('gData').textContent='Dados do jogo de '+dataBR(GI.em)}
+ const p=GI.perfil;$('gNome').textContent=p.nome;$('gMini').innerHTML=`<span>UID <b>${esc(p.uid)}</b>${p.frase?` · <i style="font-family:var(--sub)">${esc(p.frase)}</i>`:''}</span>`;
+ $('gNums').innerHTML=[[p.ar,'aventura'],[p.mundo,'nível do mundo'],[nf(p.conquistas),'conquistas'],[p.abismo?`${p.abismo} ★${p.abismoEstrelas||0}`:'-','abismo'],[p.teatro?'ato '+p.teatro:'-','teatro'],[p.estigia?p.estigia+' s':'-','estígia'+(p.estigiaNivel?', nível '+p.estigiaNivel:'')]].map(([v,t])=>`<div><b>${esc(v)}</b><small>${esc(t)}</small></div>`).join('');dataJ()}
+/* A planilha busca o perfil público pelo UID; aqui só pedimos ao abrir, no máximo a cada 3 horas */
+let jM='',jR=false,jF=0;function dataJ(){if(!GI)return;const q=GI.q?new Date(GI.q):null;$('gData').innerHTML=`<span role="status">${jR?'Buscando no jogo...':esc(jM)||(q&&GI.em===hoje()?`Atualizado hoje às ${p2(q.getHours())}:${p2(q.getMinutes())}`:'Dados do jogo de '+dataBR(GI.em))}</span>${window.NUVEM&&!jR?' <button id="gAtu">Atualizar</button>':''}`;if($('gAtu'))$('gAtu').onclick=()=>atuJogo(true)}
+async function atuJogo(ja){const u=G.jogo?.perfil?.uid;if(!window.NUVEM||!u||jR||!ja&&(Date.now()-(G.jogo.q||0)<108e5||Date.now()-jF<6e5))return;jR=true;jM='';dataJ();
+ try{const p=await NUVEM.genshin(u);G.jogo={em:hoje(),q:Date.now(),perfil:p};gG()}
+ catch(e){jF=Date.now();jM=e.message==='acao'?'Falta atualizar o código da planilha para buscar sozinho.':e.message==='rede'?'Sem internet agora.':e.message==='permissao'?'Falta autorizar a planilha: execute a função preparar.':'O serviço que mostra os dados do jogo não respondeu.'+(e.message.startsWith('enka')?` (${e.message})`:'');}
+ jR=false;gen()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pronto)atuJogo()});
 const BAN={p:['Personagens',90,40,73,'Nome do personagem'],a:['Arma',80,35,62,'Nome da arma'],m:['Mochileiro',90,40,73,'Personagem ou arma']},faixa=(k,q)=>q<=BAN[k][2]?1:q<=BAN[k][3]?2:3;let tEd=null;
 let bn='p';const IBN={p:'pessoa',a:'espada',m:'estr'};
 const ban=k=>{G.tiros??={};const b=G.tiros[k]??={pa:0,l:[]};b.l??=[];return b};
@@ -796,7 +810,7 @@ $('gAbas').onclick=e=>{const b=e.target.closest('button');if(!b||!pronto)return;
 
 /* ---------- Tela toda, sem perder o que está sendo digitado ---------- */
 function tudo(){if(!pronto)return;const a=document.activeElement,ed=a?.id&&a.matches('main input:not([type=file])')?[a.id,a.value,a.type==='range'?null:1]:null,rol=document.querySelector('#painel .fila')?.scrollLeft;
- if(!$('dCores').open)tema(P.tema);perfil();calend();mostraSelos();estante();if(!$('retro').hidden)retro();gen();const dig=['p','a','m'].some(k=>$('tn-'+k)?.value||$('tq-'+k)?.value);if(!dig&&!(ed&&a.closest('#tiros')))tiros();
+ if(!$('dCores').open)tema(P.tema);perfil();calend();mostraSelos();mostraRetro();estante();if(!$('retro').hidden)retro();gen();const dig=['p','a','m'].some(k=>$('tn-'+k)?.value||$('tq-'+k)?.value);if(!dig&&!(ed&&a.closest('#tiros')))tiros();
  if(rol){const f=document.querySelector('#painel .fila');if(f)f.scrollLeft=rol}
  if(ed&&document.activeElement?.id!==ed[0]){const n=$(ed[0]);if(n){n.focus({preventScroll:true});n.value=ed[1]}}
  if($('dFicha').open){const x=L.find(v=>v.id===fic);x?pintaFicha(x):$('dFicha').close()}}
@@ -1008,7 +1022,7 @@ async function baixaCopia(){if(baixando||!pronto)return;baixando=true;const b=$(
 $('btBk').onclick=baixaCopia;
 
 /* ---------- Páginas ---------- */
-function rota(){const h=location.hash.slice(1),p=['estante','genshin','retro','selos','notas'].includes(h)?h:'perfil';document.querySelectorAll('.pg').forEach(s=>s.hidden=s.id!==p);document.querySelectorAll('#nav a').forEach(a=>a.hash==='#'+(p==='selos'?'perfil':p)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(p==='estante')estante();if(p==='retro')retro();if(p==='selos')pagSelos();if(p==='perfil'&&pronto)mostraSelos();if(p==='notas')notas();$('fab').hidden=['genshin','selos','notas'].includes(p);scrollTo(0,0)}
+function rota(){const h=location.hash.slice(1),p=['estante','genshin','retro','selos','notas'].includes(h)?h:'perfil';document.querySelectorAll('.pg').forEach(s=>s.hidden=s.id!==p);document.querySelectorAll('#nav a').forEach(a=>a.hash==='#'+(p==='selos'||p==='retro'?'perfil':p)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(p==='estante')estante();if(p==='retro')retro();if(p==='selos')pagSelos();if(p==='perfil'&&pronto)mostraSelos();if(p==='notas')notas();$('fab').hidden=['genshin','selos','notas'].includes(p);scrollTo(0,0)}
 addEventListener('hashchange',rota);
 
 /* Se o site for atualizado com um formulário aberto, ele volta como estava */
