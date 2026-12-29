@@ -110,9 +110,9 @@ input:not([type=checkbox],[type=range],[type=color],[type=file]),textarea,select
 .wrap{width:min(1080px,100% - 32px);margin-inline:auto}
 #fundo{position:relative}
 :is(#cab,#gCab){display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:center;margin-top:-96px;z-index:1}
-:is(#foto,#gFoto){width:clamp(118px,17vw,172px);aspect-ratio:1;border-radius:50%;padding:7px;background:var(--ac);position:relative;box-shadow:0 10px 24px -8px #0005}
+:is(#foto,#gFoto){width:clamp(118px,17vw,172px);height:clamp(118px,17vw,172px);flex:none;overflow:hidden;box-sizing:border-box;border-radius:50%;padding:7px;background:var(--ac);position:relative;box-shadow:0 10px 24px -8px #0005}
 :is(#foto,#gFoto)::before{content:"";position:absolute;inset:3px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--on) 58%,var(--ac));z-index:1}
-:is(#foto,#gFoto)>*{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--s2);border:3px solid var(--ac)}
+:is(#foto,#gFoto)>*{display:block;min-height:0;box-sizing:border-box;width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--s2);border:3px solid var(--ac)}
 :is(#nome,#gNome){font:400 clamp(31px,4.6vw,48px)/1.1 var(--ser);padding:.12em 6px .12em 2px;overflow-wrap:anywhere}:is(#nome,#gNome)::first-letter{margin-right:.05em}
 :is(#mini,#gMini){display:flex;align-items:center;gap:12px;margin:18px 0 0;text-align:left;font-size:17px;min-height:44px}:is(#mini,#gMini) .lv{--h:52px;flex:none}:is(#mini,#gMini) .lv>*:not(img),#comp .lv>*:not(img),.mm .lv>small{display:none}:is(#mini,#gMini) b{font-weight:800}
 :is(#frase,#gFrase){font:italic 400 20px/1.4 var(--sub);margin:12px 0 0;max-width:62ch}
@@ -350,7 +350,7 @@ dialog form{display:grid;gap:14px}dialog form label:not(.btn,.ck){font-weight:70
 #comp li{display:grid;grid-template-columns:44px minmax(0,1fr) 150px 92px;gap:10px 12px;align-items:center;padding:9px 0;border-bottom:1.5px solid var(--lin)}#comp .lv{--h:56px}#comp b{line-height:1.2}#dComp{width:min(680px,calc(100vw - 20px))}@media(max-width:560px){#comp li{grid-template-columns:44px minmax(0,1fr) 88px}#comp b{grid-column:2/-1}#comp .lv{grid-row:span 2}#comp input{padding:6px 8px}}
 </style>
 <style>
-@media(max-width:600px){:is(#foto,#gFoto){width:98px;padding:6px}:is(#cab,#gCab){margin-top:-66px;gap:6px 14px}
+@media(max-width:600px){:is(#foto,#gFoto){width:98px;height:98px;padding:6px}:is(#cab,#gCab){margin-top:-66px;gap:6px 14px}
 :is(#mini,#gMini){font-size:15px;gap:10px;margin-top:12px}:is(#mini,#gMini) .lv{--h:40px}:is(#frase,#gFrase){font-size:17px;margin-top:8px}
 :is(#nums,#gNums){margin-top:14px;padding:13px 0;border-radius:20px}#nums b{font-size:21px}#nums small{font-size:13px;line-height:1.3}#gNums b{font-size:17.5px}#gNums small{font-size:12px;line-height:1.3}#gCab #gMini{font-size:14px}#gNums{row-gap:12px}:is(#nums,#gNums) em{margin-top:4px;padding:1px 6px;font-size:12px;white-space:nowrap}#nums{grid-template-columns:1fr 1.04fr 1.32fr}#nums>*{padding:0 2px}.up{gap:12px}.up .rt{width:104px;height:66px}
 #aviData{margin-top:12px;padding:11px 14px;font-size:14px}
